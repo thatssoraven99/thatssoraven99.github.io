@@ -236,6 +236,10 @@
   .row p { margin-top: 6px; font-size: 15px; color: #4b3a30; }
   .row .go { display: inline-block; margin-top: 8px; color: var(--gold); }
 
+  .world { position: relative; margin: 16px 0 6px; border: 1px solid var(--line); overflow: hidden; aspect-ratio: 16 / 10; background: #0c0b0d center / cover no-repeat; }
+  .world iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .world-tip { margin: 0 0 12px; font: 500 10px/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  @media (max-width: 640px) { .world { aspect-ratio: 1 / 1; } }
   .garments { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 6px; }
   .garments img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); }
   .garments .tall img { aspect-ratio: 4 / 5; }
@@ -490,6 +494,7 @@
       <button role="tab" id="t-maker" aria-controls="p-maker" aria-selected="false">Maker Lab</button>
       <button role="tab" id="t-apparel" aria-controls="p-apparel" aria-selected="false">Apparel</button>
       <button role="tab" id="t-civic" aria-controls="p-civic" aria-selected="false">Civic</button>
+      <button role="tab" id="t-worlds" aria-controls="p-worlds" aria-selected="false">3D Worlds</button>
     </div>
 
     <div role="tabpanel" id="p-software" aria-labelledby="t-software">
@@ -556,6 +561,18 @@
       </div>
     </div>
 
+    <div role="tabpanel" id="p-worlds" aria-labelledby="t-worlds" hidden>
+      <p class="panel-intro">Interactive 3D worlds you can step inside, built from memories of Philadelphia.</p>
+      <div class="world" id="world-frame" style="background-image:url(img/water-works-wide.webp)" role="img" aria-label="Interactive 3D point cloud of a North Philly summer block: an open red hydrant, three smiling Black kids in the spray and a sneaker hanging from the wire"></div>
+      <p class="world-tip caps">Drag to look around · turn on the sound</p>
+      <div class="list">
+        <div class="row">
+          <div class="thumb"><img src="img/water-works.webp" alt="" width="58" height="58" loading="lazy"></div>
+          <div><h4>Philly Water Works</h4><p class="meta caps"><span class="live">Live</span><span>Interactive 3D</span><span>Living Lab 2026</span></p><p>A hot summer day in North Philly: the hydrant open, kids in the spray and sneakers on the wire. It’s not my grandma’s exact block, but this is how it felt. Made at the Inter(mediate) Spaces Living Lab.</p></div>
+        </div>
+      </div>
+    </div>
+
     <div role="tabpanel" id="p-apparel" aria-labelledby="t-apparel" hidden>
       <p class="panel-intro">Clothing I design and make, from handmade pieces to streetwear.</p>
       <div class="garments">
@@ -615,6 +632,14 @@
   document.getElementById("y").textContent = new Date().getFullYear();
 
   // tabs
+  function loadWorld() {
+    var f = document.getElementById("world-frame");
+    if (!f || f.firstChild) return;
+    var i = document.createElement("iframe");
+    i.src = "/philly-water-works/?embed=1"; i.title = "Philly Water Works, interactive 3D world"; i.allow = "autoplay";
+    f.appendChild(i);
+  }
+  document.getElementById("t-worlds").addEventListener("click", loadWorld);
   var tabs = document.querySelectorAll('[role="tab"]');
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {

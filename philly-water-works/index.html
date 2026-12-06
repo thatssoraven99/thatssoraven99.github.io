@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Philly Water Works · Raven Washington</title>
+<meta name="description" content="Step inside a 3D North Philly summer block: an open hydrant, kids in the spray and sneakers on the wire. A world by Raven Washington.">
+<meta property="og:title" content="Philly Water Works">
+<meta property="og:description" content="Step inside a 3D North Philly summer block. A world by Raven Washington.">
+<meta property="og:image" content="https://ravenwashington.com/philly-water-works/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a quiet gallery wall for one memory
+   IDEA stepping back into a North Philly summer block, rebuilt from points
+   PICTURE the 3D point cloud itself, full screen, drag to look around
+   COLOUR near-black night, warm white text, hydrant red accent
+   TYPE Inter Tight 800 title + 300 text
+   LAYOUT full-screen canvas; title card bottom-left; controls hint bottom-right; phone: stacked card */
+:root{color-scheme:dark;--bg:#0c0b0d;--ink:#f6efe6;--soft:#bfb6ab;--red:#e0453a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter Tight',Arial,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+.card{position:fixed;left:max(4vw,16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 24px);max-width:30rem;background:rgba(12,11,13,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 20px}
+.k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:500;margin:0}
+h1{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1;letter-spacing:-.03em;margin:6px 0 10px}
+.card p{margin:0;color:var(--soft);font-weight:300}
+.by{margin-top:10px!important;font-size:14px}
+.hint{position:fixed;right:max(4vw,16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hint button{font:500 14px 'Inter Tight',Arial;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.hint button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;font-weight:300;color:var(--soft);pointer-events:none}
+#load[hidden]{display:none}
+#load b{display:block;font-weight:800;font-size:28px;color:var(--ink);margin-bottom:6px}
+@media(max-width:640px){.card{right:16px;max-width:none;padding:14px 16px;top:calc(env(safe-area-inset-top,0px) + 16px)}.card .desc{display:none}.hint{left:16px;right:16px;justify-content:center}}
+.back{position:fixed;right:max(4vw,16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 24px);font:500 14px 'Inter Tight',Arial;color:var(--ink);text-decoration:none;background:rgba(12,11,13,.62);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 16px}
+.hint button.voice{background:var(--red);border-color:var(--red)}
+@media(max-width:640px){.back{display:none}}
+.embed .card,.embed .back{display:none}
+.embed #c{touch-action:pan-y}
+.embed .hint{left:12px;right:12px;bottom:12px;justify-content:center}
+.embed .hint{gap:6px}
+.embed .hint button{padding:8px 12px;min-height:40px;font-size:13px;background:rgba(12,11,13,.86)}
+.embed .hint button[aria-pressed=true]{background:var(--ink)}
+.embed .hint button.voice{background:var(--red)}
+.embed #reset{display:none}
+</style>
+</head>
+<body>
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed")</script>
+
+<canvas id="c" aria-label="3D point cloud of a North Philadelphia rowhouse block in summer: an open red fire hydrant, three kids smiling, and sneakers hanging from a wire. Drag to look around."></canvas>
+<div id="load"><div><b>Philly Water Works</b><span id="pct">Loading the block… 0%</span></div></div>
+
+<div class="card">
+  <p class="k">A world by Raven Washington</p>
+  <h1>Philly Water Works</h1>
+  <p class="desc">A hot summer day in North Philly. The hydrant is open, kids are running through the spray, and sneakers hang from the wire. It’s not my grandma’s exact block, but this is how it felt: everybody outside, the whole block alive.</p>
+  <p class="by">Made at the Inter(mediate) Spaces Living Lab, 2026</p>
+</div>
+<a class="back" href="/#work">← ravenwashington.com</a>
+<div class="hint"><button id="welcome" class="voice" aria-pressed="false">▶ Hear my welcome</button><button id="sound" aria-pressed="false">Block sound: off</button><button id="spin" aria-pressed="true">Slow drift</button><button id="reset">Reset view</button></div>
+
+<audio id="amb" src="block-sound.m4a" loop preload="none"></audio>
+<audio id="wel" src="welcome.m4a" preload="none"></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const pct=document.getElementById('pct');
+const META={n:500000,lo:[-13.54273796081543,-44.339111328125,1.429957628250122],hi:[25.46202850341797,11.786279678344727,139.36170959472656]};
+async function loadWorld(url){
+  const res=await fetch(url); if(!res.ok) throw new Error('load');
+  const total=+res.headers.get('Content-Length')||4500000; const rd=res.body.getReader(); const parts=[]; let got=0;
+  for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length; pct.textContent='Loading the block… '+Math.min(99,Math.round(got/total*100))+'%';}
+  const bytes=new Uint8Array(got); let o=0; for(const p of parts){bytes.set(p,o);o+=p.length;}
+  const n=META.n,lo=META.lo,hi=META.hi; const q=new Uint16Array(bytes.buffer,0,n*3); const c=bytes.subarray(n*6);
+  const pos=new Float32Array(n*3),col=new Float32Array(n*3);
+  for(let i=0;i<n;i++){
+    pos[i*3]=lo[0]+q[i*3]/65535*(hi[0]-lo[0]);
+    pos[i*3+1]=-(lo[1]+q[i*3+1]/65535*(hi[1]-lo[1]));
+    pos[i*3+2]=-(lo[2]+q[i*3+2]/65535*(hi[2]-lo[2]));
+    col[i*3]=c[i*3]/255;col[i*3+1]=c[i*3+1]/255;col[i*3+2]=c[i*3+2]/255;}
+  return {pos,col};
+}
+const amb=document.getElementById('amb'),wel=document.getElementById('wel'),sb=document.getElementById('sound'),wb=document.getElementById('welcome');
+amb.volume=.55;
+if(innerWidth<480){sb.textContent='Sound: off';wb.textContent='▶ Welcome';document.getElementById('spin').textContent='Drift';}
+function setSound(on){sb.setAttribute('aria-pressed',on);sb.textContent=(innerWidth<480?'Sound: ':'Block sound: ')+(on?'on':'off');if(on)amb.play().catch(()=>setSound(false));else amb.pause();}
+sb.onclick=()=>setSound(amb.paused);
+wb.onclick=()=>{if(wel.paused){wel.currentTime=wel.ended?0:wel.currentTime;wel.play().catch(()=>{});amb.volume=.15;wb.textContent='❚❚ Pause welcome';wb.setAttribute('aria-pressed','true');}else{wel.pause();}};
+wel.onpause=()=>{amb.volume=.55;wb.textContent=innerWidth<480?'▶ Welcome':'▶ Hear my welcome';wb.setAttribute('aria-pressed','false');};
+const canvas=document.getElementById('c');
+if(!window.THREE){pct.textContent='The 3D viewer could not load. Try refreshing.';}
+else{
+  const r=new THREE.WebGLRenderer({canvas,antialias:false}); r.setPixelRatio(Math.min(devicePixelRatio,2)); r.setClearColor(0x0c0b0d);
+  const scene=new THREE.Scene(); const cam=new THREE.PerspectiveCamera(62,1,0.05,400);
+  const target=new THREE.Vector3(0,0,-7.6);
+  let yaw=0,pitch=0,dist=7.6,dyaw=0,dpitch=0,drift=true,t0=performance.now();
+  let base=7.6;
+  function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const nb=w/h<1.2?8.3:7.6;dist+=nb-base;base=nb;}
+  addEventListener('resize',size); size();
+  function place(){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    cam.position.set(target.x+dist*sy*cp,target.y+dist*sp,target.z+dist*cy*cp);cam.lookAt(target);}
+  let down=null;
+  canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw,pitch};canvas.setPointerCapture(e.pointerId);setDrift(false)});
+  canvas.addEventListener('pointermove',e=>{if(!down)return;yaw=Math.max(-.28,Math.min(.28,down.yaw-(e.clientX-down.x)*.0015));pitch=Math.max(-.12,Math.min(.12,down.pitch+(e.clientY-down.y)*.0012));});
+  canvas.addEventListener('pointerup',()=>down=null);
+  if(!document.documentElement.classList.contains('embed'))canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(base-3.1,Math.min(base+0.9,dist+e.deltaY*.004));},{passive:false});
+  const spin=document.getElementById('spin');
+  function setDrift(v){drift=v;spin.setAttribute('aria-pressed',v);t0=performance.now();}
+  spin.onclick=()=>setDrift(!drift);
+  document.getElementById('reset').onclick=()=>{yaw=0;pitch=0;dist=base;setDrift(true)};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduce)setDrift(false);
+  loadWorld('world.bin').then(({pos,col})=>{
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const m=new THREE.PointsMaterial({size:0.03,vertexColors:true,sizeAttenuation:true});
+    scene.add(new THREE.Points(g,m)); document.getElementById('load').hidden=true;
+    (function loop(now){ if(drift&&!down){const t=(now-t0)/1000; yaw=Math.sin(t*.22)*.12; pitch=Math.sin(t*.15)*.03;}
+      place(); r.render(scene,cam); requestAnimationFrame(loop);})(performance.now());
+  }).catch(()=>{pct.textContent='The world could not load. Try refreshing.';});
+}
+}
+</script>
+</body>
+</html>
