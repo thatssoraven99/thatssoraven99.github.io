@@ -37,16 +37,14 @@ h1{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1;letter-spacing
 #load b{display:block;font-weight:800;font-size:28px;color:var(--ink);margin-bottom:6px}
 @media(max-width:640px){.card{right:16px;max-width:none;padding:14px 16px;top:calc(env(safe-area-inset-top,0px) + 16px)}.card .desc{display:none}.hint{left:16px;right:16px;justify-content:center}}
 .back{position:fixed;right:max(4vw,16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 24px);font:500 14px 'Inter Tight',Arial;color:var(--ink);text-decoration:none;background:rgba(12,11,13,.62);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:10px 16px}
-.hint button.voice{background:var(--red);border-color:var(--red)}
 @media(max-width:640px){.back{display:none}}
 .embed .card,.embed .back{display:none}
 .embed #c{touch-action:pan-y}
-.embed .hint{left:12px;right:12px;bottom:12px;justify-content:center}
-.embed .hint{gap:6px}
-.embed .hint button{padding:8px 12px;min-height:40px;font-size:13px;background:rgba(12,11,13,.86)}
-.embed .hint button[aria-pressed=true]{background:var(--ink)}
-.embed .hint button.voice{background:var(--red)}
-.embed #reset{display:none}
+.hint button{width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;background:rgba(12,11,13,.7)!important;color:var(--ink)!important;border:1px solid rgba(255,255,255,.25)}
+.hint svg{width:14px;height:14px;fill:currentColor}
+#spin[aria-pressed=true] .pl,#spin[aria-pressed=false] .pz{display:none}
+.embed .hint{right:12px;bottom:12px;left:auto}
+@media(max-width:640px){.hint{left:auto;right:16px}}
 </style>
 </head>
 <body>
@@ -62,10 +60,8 @@ h1{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1;letter-spacing
   <p class="by">Made at the Inter(mediate) Spaces Living Lab, 2026</p>
 </div>
 <a class="back" href="/#work">← ravenwashington.com</a>
-<div class="hint"><button id="welcome" class="voice" aria-pressed="false">▶ Hear my welcome</button><button id="sound" aria-pressed="false">Block sound: off</button><button id="spin" aria-pressed="true">Slow drift</button><button id="reset">Reset view</button></div>
+<div class="hint"><button id="spin" aria-pressed="true" aria-label="Pause drift" title="Pause drift"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pz" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
 
-<audio id="amb" src="block-sound.m4a" loop preload="none"></audio>
-<audio id="wel" src="welcome.m4a" preload="none"></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -85,13 +81,6 @@ async function loadWorld(url){
     col[i*3]=c[i*3]/255;col[i*3+1]=c[i*3+1]/255;col[i*3+2]=c[i*3+2]/255;}
   return {pos,col};
 }
-const amb=document.getElementById('amb'),wel=document.getElementById('wel'),sb=document.getElementById('sound'),wb=document.getElementById('welcome');
-amb.volume=.55;
-if(innerWidth<480){sb.textContent='Sound: off';wb.textContent='▶ Welcome';document.getElementById('spin').textContent='Drift';}
-function setSound(on){sb.setAttribute('aria-pressed',on);sb.textContent=(innerWidth<480?'Sound: ':'Block sound: ')+(on?'on':'off');if(on)amb.play().catch(()=>setSound(false));else amb.pause();}
-sb.onclick=()=>setSound(amb.paused);
-wb.onclick=()=>{if(wel.paused){wel.currentTime=wel.ended?0:wel.currentTime;wel.play().catch(()=>{});amb.volume=.15;wb.textContent='❚❚ Pause welcome';wb.setAttribute('aria-pressed','true');}else{wel.pause();}};
-wel.onpause=()=>{amb.volume=.55;wb.textContent=innerWidth<480?'▶ Welcome':'▶ Hear my welcome';wb.setAttribute('aria-pressed','false');};
 const canvas=document.getElementById('c');
 if(!window.THREE){pct.textContent='The 3D viewer could not load. Try refreshing.';}
 else{
@@ -110,9 +99,9 @@ else{
   canvas.addEventListener('pointerup',()=>down=null);
   if(!document.documentElement.classList.contains('embed'))canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(base-3.1,Math.min(base+0.9,dist+e.deltaY*.004));},{passive:false});
   const spin=document.getElementById('spin');
-  function setDrift(v){drift=v;spin.setAttribute('aria-pressed',v);t0=performance.now();}
+  function setDrift(v){drift=v;spin.setAttribute('aria-pressed',v);spin.setAttribute('aria-label',v?'Pause drift':'Play drift');spin.title=v?'Pause drift':'Play drift';t0=performance.now();}
   spin.onclick=()=>setDrift(!drift);
-  document.getElementById('reset').onclick=()=>{yaw=0;pitch=0;dist=base;setDrift(true)};
+  
   
   loadWorld('world.bin').then(({pos,col})=>{
     const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
