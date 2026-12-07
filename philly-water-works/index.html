@@ -113,7 +113,7 @@ else{
   function setDrift(v){drift=v;spin.setAttribute('aria-pressed',v);t0=performance.now();}
   spin.onclick=()=>setDrift(!drift);
   document.getElementById('reset').onclick=()=>{yaw=0;pitch=0;dist=base;setDrift(true)};
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduce)setDrift(false);
+  
   loadWorld('world.bin').then(({pos,col})=>{
     const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
     const m=new THREE.PointsMaterial({size:0.03,vertexColors:true,sizeAttenuation:true});

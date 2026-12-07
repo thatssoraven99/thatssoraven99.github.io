@@ -246,6 +246,8 @@
   .garments .wide { grid-column: 1 / -1; }
   .garments .wide img { aspect-ratio: 4 / 5; object-position: center top; }
   .community-shot { margin: 0; }
+  .community-shot + .community-shot { margin-top: 36px; }
+  .community-shot a img { display: block; }
   .community-shot img { width: 100%; height: auto; border: 1px solid var(--line); }
   .community-shot figcaption { margin-top: 10px; font: italic 400 17px/1.25 var(--serif); }
   .community-shot figcaption .caps { display: block; margin-bottom: 4px; font: 500 10px/1.2 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); font-style: normal; }
@@ -493,8 +495,7 @@
       <button role="tab" id="t-games" aria-controls="p-games" aria-selected="false">Games</button>
       <button role="tab" id="t-maker" aria-controls="p-maker" aria-selected="false">Maker Lab</button>
       <button role="tab" id="t-apparel" aria-controls="p-apparel" aria-selected="false">Apparel</button>
-      <button role="tab" id="t-civic" aria-controls="p-civic" aria-selected="false">Civic</button>
-      <button role="tab" id="t-worlds" aria-controls="p-worlds" aria-selected="false">3D Worlds</button>
+      <button role="tab" id="t-art" aria-controls="p-art" aria-selected="false">Art</button>
     </div>
 
     <div role="tabpanel" id="p-software" aria-labelledby="t-software">
@@ -551,28 +552,6 @@
       </div>
     </div>
 
-    <div role="tabpanel" id="p-civic" aria-labelledby="t-civic" hidden>
-      <p class="panel-intro">Design sprints and community projects that tackle real problems in Philadelphia.</p>
-      <div class="list">
-        <a class="row" href="https://ravenwashington.com/solar-talent-bridge/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/solar-bridge.webp" alt="" width="58" height="58" loading="lazy"></div>
-          <div><h4>Philly Solar Talent Bridge</h4><p class="meta caps"><span class="live">Live</span><span>Philly GovJam 2026</span><span>Team project</span></p><p>A landing page that helps small solar employers find and trust job-ready graduates from Philly training programs. Our team researched the problem together. I proposed the quarterly challenge idea, and I designed and built the site myself.</p><span class="go caps">See the project →</span></div>
-        </a>
-      </div>
-    </div>
-
-    <div role="tabpanel" id="p-worlds" aria-labelledby="t-worlds" hidden>
-      <p class="panel-intro">Interactive 3D worlds you can step inside, built from memories of Philadelphia.</p>
-      <div class="world" id="world-frame" style="background-image:url(img/water-works-wide.webp)" role="img" aria-label="Interactive 3D point cloud of a North Philly summer block: an open red hydrant, three smiling Black kids in the spray and a sneaker hanging from the wire"></div>
-      <p class="world-tip caps">Drag to look around · turn on the sound</p>
-      <div class="list">
-        <div class="row">
-          <div class="thumb"><img src="img/water-works.webp" alt="" width="58" height="58" loading="lazy"></div>
-          <div><h4>Philly Water Works</h4><p class="meta caps"><span class="live">Live</span><span>Interactive 3D</span><span>Living Lab 2026</span></p><p>A hot summer day in North Philly: the hydrant open, kids in the spray and sneakers on the wire. It’s not my grandma’s exact block, but this is how it felt. Made at the Inter(mediate) Spaces Living Lab.</p></div>
-        </div>
-      </div>
-    </div>
-
     <div role="tabpanel" id="p-apparel" aria-labelledby="t-apparel" hidden>
       <p class="panel-intro">Clothing I design and make, from handmade pieces to streetwear.</p>
       <div class="garments">
@@ -581,6 +560,17 @@
         <figure><img src="img/apparel-osage.webp" alt="Black Philadelphia Osage Avenue 1985 sweatshirt mockup" width="600" height="600" loading="lazy" decoding="async"><figcaption><span class="caps">Streetwear</span>Osage Avenue 1985</figcaption></figure>
       </div>
       <a class="text-link" href="https://www.instagram.com/off_dah_hook" target="_blank" rel="noopener">See the collection @off_dah_hook <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div role="tabpanel" id="p-art" aria-labelledby="t-art" hidden>
+      <div class="world" id="world-frame" style="background-image:url(img/water-works-wide.webp)" role="img" aria-label="Interactive 3D point cloud of a North Philly summer block: an open red hydrant, three smiling Black kids in the spray and a sneaker hanging from the wire"></div>
+      <p class="world-tip caps">Drag to look around · turn on the sound</p>
+      <div class="list">
+        <div class="row">
+          <div class="thumb"><img src="img/water-works.webp" alt="" width="58" height="58" loading="lazy"></div>
+          <div><h4>Philly Water Works</h4><p class="meta caps"><span class="live">Live</span><span>Interactive 3D</span><span>Living Lab 2026</span></p><p>A hot summer day in North Philly: the hydrant open, kids in the spray and sneakers on the wire. It’s not my grandma’s exact block, but this is how it felt. Made at the Inter(mediate) Spaces Living Lab.</p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -592,6 +582,10 @@
     <figure class="community-shot reveal">
       <img src="img/community-guts-walk.webp" alt="Raven with the Temple Lewis Katz School of Medicine team at a colon cancer awareness walk" width="1206" height="902" loading="lazy" decoding="async">
       <figcaption><span class="caps">Colon cancer awareness</span>Walking with the Temple Lewis Katz School of Medicine team, 2026</figcaption>
+    </figure>
+    <figure class="community-shot reveal">
+      <a href="https://ravenwashington.com/solar-talent-bridge/" target="_blank" rel="noopener"><img src="img/community-solar-bridge.webp" alt="Home screen of the Philly Solar Talent Bridge website: Your next solar tech is already trained" width="1206" height="775" loading="lazy" decoding="async"></a>
+      <figcaption><span class="caps">Philly GovJam 2026 · Civic design</span>Philly Solar Talent Bridge: helping small solar employers find and trust job-ready graduates from Philly training programs. Our team researched the problem together. I proposed the quarterly challenge idea, and I designed and built the site myself.<br><a class="text-link" style="margin-top:10px" href="https://ravenwashington.com/solar-talent-bridge/" target="_blank" rel="noopener">See the project <span aria-hidden="true">→</span></a></figcaption>
     </figure>
   </div>
 </section>
@@ -639,7 +633,7 @@
     i.src = "/philly-water-works/?embed=1"; i.title = "Philly Water Works, interactive 3D world"; i.allow = "autoplay";
     f.appendChild(i);
   }
-  document.getElementById("t-worlds").addEventListener("click", loadWorld);
+  document.getElementById("t-art").addEventListener("click", loadWorld);
   var tabs = document.querySelectorAll('[role="tab"]');
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {
