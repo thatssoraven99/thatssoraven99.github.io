@@ -185,18 +185,21 @@
   .art.swipe .dots button[aria-current="true"] { background: #fff; }
   .art.swipe .nav { top: 50%; z-index: 2; }
 
-  /* Who I Am: pinch-zoom from the photo into the 3D world */
+  /* Who I Am: pinch-zoom toward Raven, the 3D world lights up on the TV beside her */
   .shot .zoomer { position: relative; z-index: 1; aspect-ratio: 4 / 5; overflow: hidden; cursor: zoom-in; background: var(--espresso); }
-  .shot .zoomer img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
-  .shot .zoomer .zphoto { transform-origin: 38% 25%; transition: transform 1.35s cubic-bezier(.45,0,.2,1); }
-  .shot .zoomer.zin .zphoto { transform: scale(2.4); }
-  .shot .zoomer .zworld { object-position: 52% 60%; opacity: 0; transform: scale(1.08); transition: opacity .7s ease, transform 1.2s ease; }
-  .shot .zoomer.zworldon .zworld { opacity: 1; transform: none; }
+  .shot .zoomer img { aspect-ratio: auto; }
+  .shot .zoomer .zstage { position: absolute; inset: 0; transform-origin: 96% 38%; transition: transform 1.3s cubic-bezier(.45,0,.2,1); }
+  .shot .zoomer.zin .zstage { transform: scale(1.38); }
+  .shot .zoomer .zphoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shot .zoomer .ztv { position: absolute; left: 0; top: 8.4%; width: 77.2%; height: 36.9%; overflow: hidden; opacity: 0; transition: opacity .7s ease; box-shadow: 0 0 24px rgba(255,255,255,.35); }
+  .shot .zoomer .ztv .zworld { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 70%; transform: scale(1.06); transition: transform 1.4s ease; }
+  .shot .zoomer.zworldon .ztv { opacity: 1; }
+  .shot .zoomer.zworldon .ztv .zworld { transform: none; }
   .shot .zoomer .zhand { position: absolute; left: -21%; top: 5%; width: 80%; aspect-ratio: 560 / 803; transform: translate(-40%, 45%); opacity: 0; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .25s ease; pointer-events: none; z-index: 2; filter: drop-shadow(0 12px 18px rgba(0,0,0,.45)); }
   .shot .zoomer .zhand img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
   .shot .zoomer .zhand img.on { visibility: visible; }
   .shot .zoomer.zhandon .zhand { opacity: 1; transform: none; }
-  .shot .zoomer .zgo { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 2; border: 1px solid var(--gold); background: rgba(20,12,7,.72); color: #f6f0e6; padding: 10px 16px; font: 600 11px/1 var(--sans); letter-spacing: .24em; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s ease; white-space: nowrap; }
+  .shot .zoomer .zgo { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; border: 1px solid var(--gold); background: rgba(20,12,7,.72); color: #f6f0e6; padding: 10px 16px; font: 600 11px/1 var(--sans); letter-spacing: .24em; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s ease; white-space: nowrap; }
   .shot .zoomer.zworldon .zgo { opacity: 1; pointer-events: auto; }
 
   /* Community swipe + finger hint */
@@ -460,8 +463,10 @@
       </div>
       <figure class="shot">
         <div class="zoomer" id="zoomer" title="Tap to zoom into the world">
-          <img class="zphoto" src="img/raven-presenting.webp" alt="Raven Washington presenting her 3D world Philly Water Works to a room at the Inter(mediate) Spaces Living Lab" width="960" height="1200" loading="lazy" decoding="async">
-          <img class="zworld" src="img/water-works-wide.webp" alt="" width="1200" height="600" loading="lazy" decoding="async">
+          <div class="zstage">
+            <img class="zphoto" src="img/raven-presenting.webp" alt="Raven Washington presenting her 3D world Philly Water Works to a room at the Inter(mediate) Spaces Living Lab" width="960" height="1200" loading="lazy" decoding="async">
+            <div class="ztv"><img class="zworld" src="img/water-works-wide.webp" alt="" width="1200" height="600" loading="lazy" decoding="async"></div>
+          </div>
           <div class="zhand" aria-hidden="true"><img src="img/pinch-1.webp" alt="" width="560" height="803" decoding="async" class="on"><img src="img/pinch-2.webp" alt="" width="560" height="803" decoding="async"><img src="img/pinch-3.webp" alt="" width="560" height="803" decoding="async"><img src="img/pinch-4.webp" alt="" width="560" height="803" decoding="async"></div>
           <button class="zgo caps" type="button">Step inside <span aria-hidden="true">→</span></button>
         </div>
@@ -728,7 +733,7 @@
     update();
   });
 
-  // Who I Am: Raven's hand pinches out, the photo zooms into the screen and turns into the 3D world
+  // Who I Am: Raven's hand pinches out, the photo zooms toward her and the 3D world lights up on the TV
   (function () {
     var z = document.getElementById("zoomer"); if (!z) return;
     var hand = z.querySelector(".zhand"), go = z.querySelector(".zgo"), busy = false, timers = [];
