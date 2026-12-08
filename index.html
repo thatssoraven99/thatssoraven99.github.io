@@ -216,7 +216,7 @@
   .panes { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: height .35s ease; }
   .panes::-webkit-scrollbar { display: none; }
   .panes > [role="tabpanel"] { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-  .pane-hint { aspect-ratio: auto; bottom: 0; }
+  .pane-hint { aspect-ratio: auto; bottom: 0; overflow: visible; }
   .pane-hint .finger { top: 70px; }
 
   /* Community swipe + finger hint */
@@ -229,7 +229,7 @@
   .comm-swipe .slide + .slide { margin-top: 0; }
   .swipe-hint { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 3 / 2; pointer-events: none; z-index: 3; opacity: 0; }
   .swipe-hint { overflow: hidden; }
-  .swipe-hint .finger { position: absolute; top: 40%; left: 72%; width: clamp(140px, 22vw, 230px); height: auto; margin-left: calc(clamp(140px, 22vw, 230px) * -.06); filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+  .swipe-hint .finger { position: absolute; top: 40%; left: 72%; width: clamp(140px, 22vw, 230px); height: auto; margin-left: calc(clamp(140px, 22vw, 230px) * -.06); filter: drop-shadow(0 3px 5px rgba(0,0,0,.18)); }
   @media (prefers-reduced-motion: reduce) { .swipe-hint { display: none; } }
 
   /* SIP Stakes: real screenshots in drawn phone frames */
@@ -722,17 +722,31 @@
     tabs.forEach(function (o, k) { o.setAttribute("aria-selected", k === i); });
     panels.forEach(function (p, k) { p.setAttribute("aria-hidden", k !== i); p.inert = k !== i; });
     if (panels[i].id === "p-art") loadWorld();
-    tabs[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+    var bar = tabs[i].parentElement, tl = tabs[i].offsetLeft - bar.offsetLeft;
+    if (tl < bar.scrollLeft || tl + tabs[i].offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: tl - 16, behavior: "smooth" });
     fitPanes();
   }
   tabs.forEach(function (t, i) {
     t.addEventListener("click", function () { panes.scrollTo({ left: panels[i].offsetLeft - panes.offsetLeft, behavior: "smooth" }); setTab(i); });
   });
+  var settle, touching = false;
+  panes.addEventListener("touchstart", function () { touching = true; }, { passive: true });
+  panes.addEventListener("touchend", function () { touching = false; kick(); }, { passive: true });
+  function nearest() { return Math.max(0, Math.min(panels.length - 1, Math.round(panes.scrollLeft / panes.clientWidth))); }
+  function kick() {
+    clearTimeout(settle);
+    settle = setTimeout(function () {
+      if (panes._hint || touching) return;
+      var i = nearest(), x = panels[i].offsetLeft - panes.offsetLeft;
+      if (Math.abs(panes.scrollLeft - x) > 2) panes.scrollTo({ left: x, behavior: "smooth" });
+      if (i !== curTab) setTab(i);
+    }, 140);
+  }
   panes.addEventListener("scroll", function () {
-    requestAnimationFrame(function () {
-      var i = Math.round(panes.scrollLeft / panes.clientWidth);
-      if (i !== curTab && !panes._hint) setTab(i); else if (panes._hint) { tabs.forEach(function (o, k) { o.setAttribute("aria-selected", k === i); }); }
-    });
+    var i = nearest();
+    tabs.forEach(function (o, k) { o.setAttribute("aria-selected", k === i); });
+    [i, Math.min(i + 1, panels.length - 1)].forEach(function (k) { panels[k].querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); }); });
+    kick();
   }, { passive: true });
   window.addEventListener("resize", fitPanes);
   window.addEventListener("load", fitPanes);
@@ -799,9 +813,13 @@
       t.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     if (reduce || !("IntersectionObserver" in window)) return;
+    var seen = false, wait;
     var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; io.disconnect(); later(play, 700);
-    }, { threshold: 0.7 });
+      var e = es[0];
+      if (e.intersectionRatio >= 0.7) { if (!seen) { seen = true; clearTimeout(wait); wait = setTimeout(function () { if (seen) play(); }, 600); } }
+      else if (e.intersectionRatio === 0) { seen = false; clearTimeout(wait); }
+      else if (seen && e.intersectionRatio < 0.3) { clearTimeout(wait); }
+    }, { threshold: [0, 0.3, 0.7] });
     io.observe(z);
   })();
 
@@ -831,10 +849,16 @@
         requestAnimationFrame(frame);
       })(t0);
     }
+    var th = opt.threshold || 0.6, wait;
     var io = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; io.disconnect();
-      setTimeout(function () { if (!stop) run(); }, 600);
-    }, { threshold: opt.threshold || 0.6 });
+      clearTimeout(wait);
+      if (es[0].intersectionRatio < th - 0.01) return;
+      wait = setTimeout(function () {
+        var r = g.getBoundingClientRect(), vis = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+        if (stop || vis < Math.min(r.height, innerHeight) * th) return;
+        io.disconnect(); run();
+      }, 600);
+    }, { threshold: [0, th] });
     io.observe(g);
   }
   (function () {
