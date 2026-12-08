@@ -219,6 +219,18 @@
   .pane-hint { aspect-ratio: auto; bottom: 0; overflow: visible; }
   .pane-hint .finger { top: 70px; }
 
+  /* LinkedIn: a finger pops in and taps the button */
+  .cta { position: relative; }
+  .tap-finger { position: absolute; width: 92px; height: auto; pointer-events: none; z-index: 5; opacity: 0; transform: translate(46px, 80px) rotate(-6deg); transform-origin: 7% 3%; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s ease; filter: drop-shadow(0 3px 5px rgba(0,0,0,.18)); }
+  .tap-finger.in { opacity: 1; transform: none; }
+  .tap-finger.in.press { transform: translateY(3px) scale(.93); transition-duration: .12s; }
+  .tap-ring { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid rgba(36,21,14,.55); pointer-events: none; z-index: 4; opacity: 0; }
+  .tap-ring.go { animation: tapring .6s ease-out; }
+  @keyframes tapring { 0% { opacity: .95; transform: scale(.4); } 100% { opacity: 0; transform: scale(3.4); } }
+  .btn.primary { transition: background .2s, color .2s, transform .12s ease, box-shadow .3s ease; }
+  .btn.primary.tapped { transform: scale(.97); box-shadow: 0 0 0 6px rgba(216,184,120,.35); }
+  @media (prefers-reduced-motion: reduce) { .tap-finger, .tap-ring { display: none; } }
+
   /* Community swipe + finger hint */
   .comm-swipe { position: relative; max-width: 900px; }
   .comm-swipe .track { padding: 0; gap: 16px; scroll-padding: 0; align-items: flex-start; }
@@ -870,6 +882,41 @@
     });
     var pw = document.querySelector(".panes-wrap");
     if (pw) fingerHint(pw, panes, pw.querySelector(".pane-hint"), { back: true, threshold: 0.25, dist: function () { return panes.clientWidth; } });
+  })();
+
+  // LinkedIn: a finger pops in and taps "Connect on LinkedIn" so people can find it
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll('.cta a.btn.primary[href*="linkedin"]').forEach(function (btn) {
+      var box = btn.parentElement, f = document.createElement("img"), ring = document.createElement("span"), done = false, wait;
+      f.className = "tap-finger"; f.src = "img/finger.webp"; f.alt = ""; f.setAttribute("aria-hidden", "true"); f.width = 460; f.height = 603;
+      ring.className = "tap-ring"; ring.setAttribute("aria-hidden", "true");
+      box.appendChild(ring); box.appendChild(f);
+      function place() {
+        var x = btn.offsetLeft + btn.offsetWidth * 0.7, y = btn.offsetTop + btn.offsetHeight * 0.55;
+        f.style.left = (x - 92 * 0.067) + "px"; f.style.top = (y - 4) + "px";
+        ring.style.left = x + "px"; ring.style.top = y + "px";
+      }
+      function tap(at) {
+        setTimeout(function () { f.classList.add("press"); btn.classList.add("tapped"); ring.classList.remove("go"); void ring.offsetWidth; ring.classList.add("go"); }, at);
+        setTimeout(function () { f.classList.remove("press"); btn.classList.remove("tapped"); }, at + 160);
+      }
+      function play() {
+        place(); f.classList.add("in");
+        tap(650); tap(1150);
+        setTimeout(function () { f.classList.remove("in"); }, 2100);
+      }
+      var io = new IntersectionObserver(function (es) {
+        clearTimeout(wait);
+        if (done || es[0].intersectionRatio < 0.99) return;
+        wait = setTimeout(function () {
+          var r = btn.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > innerHeight) return;
+          done = true; io.disconnect(); play();
+        }, 700);
+      }, { threshold: [0, 1] });
+      io.observe(btn);
+    });
   })();
 
   // app preview dialog
