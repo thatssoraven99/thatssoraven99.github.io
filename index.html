@@ -185,6 +185,18 @@
   .art.swipe .dots button[aria-current="true"] { background: #fff; }
   .art.swipe .nav { top: 50%; z-index: 2; }
 
+  /* Who I Am: pinch-zoom from the photo into the 3D world */
+  .shot .zoomer { position: relative; z-index: 1; aspect-ratio: 4 / 5; overflow: hidden; cursor: zoom-in; background: var(--espresso); }
+  .shot .zoomer img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .shot .zoomer .zphoto { transform-origin: 38% 25%; transition: transform 1.35s cubic-bezier(.45,0,.2,1); }
+  .shot .zoomer.zin .zphoto { transform: scale(2.4); }
+  .shot .zoomer .zworld { object-position: 52% 60%; opacity: 0; transform: scale(1.08); transition: opacity .7s ease, transform 1.2s ease; }
+  .shot .zoomer.zworldon .zworld { opacity: 1; transform: none; }
+  .shot .zoomer .zhand { inset: auto; left: 38%; top: 20%; width: 58%; height: auto; transform: translate(-30%, 0); opacity: 0; transition: opacity .35s ease; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)); pointer-events: none; }
+  .shot .zoomer.zhandon .zhand { opacity: 1; }
+  .shot .zoomer .zgo { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 2; border: 1px solid var(--gold); background: rgba(20,12,7,.72); color: #f6f0e6; padding: 10px 16px; font: 600 11px/1 var(--sans); letter-spacing: .24em; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s ease; white-space: nowrap; }
+  .shot .zoomer.zworldon .zgo { opacity: 1; pointer-events: auto; }
+
   /* Community swipe + finger hint */
   .comm-swipe { position: relative; max-width: 900px; }
   .comm-swipe .track { padding: 0; gap: 16px; scroll-padding: 0; align-items: flex-start; }
@@ -445,7 +457,12 @@
         <p class="pull-by caps">Raven Washington</p>
       </div>
       <figure class="shot">
-        <img src="img/raven-presenting.webp" alt="Raven Washington presenting her 3D world Philly Water Works to a room at the Inter(mediate) Spaces Living Lab" width="960" height="1200" loading="lazy" decoding="async">
+        <div class="zoomer" id="zoomer" title="Tap to zoom into the world">
+          <img class="zphoto" src="img/raven-presenting.webp" alt="Raven Washington presenting her 3D world Philly Water Works to a room at the Inter(mediate) Spaces Living Lab" width="960" height="1200" loading="lazy" decoding="async">
+          <img class="zworld" src="img/water-works-wide.webp" alt="" width="1200" height="600" loading="lazy" decoding="async">
+          <img class="zhand" alt="" width="450" height="270" decoding="async">
+          <button class="zgo caps" type="button">Step inside <span aria-hidden="true">→</span></button>
+        </div>
         <figcaption>Living Lab, 2026</figcaption>
       </figure>
     </div>
@@ -708,6 +725,34 @@
     track.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
     update();
   });
+
+  // Who I Am: Raven's hand pinches out, the photo zooms into the screen and turns into the 3D world
+  (function () {
+    var z = document.getElementById("zoomer"); if (!z) return;
+    var hand = z.querySelector(".zhand"), go = z.querySelector(".zgo"), busy = false, timers = [];
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function play() {
+      if (busy) return; busy = true;
+      if (reduce) { z.classList.add("zworldon"); later(function () { z.classList.remove("zworldon"); busy = false; }, 4000); return; }
+      hand.src = "img/pinch.webp?" + Date.now();
+      z.classList.add("zhandon");
+      later(function () { z.classList.add("zin"); }, 250);
+      later(function () { z.classList.remove("zhandon"); z.classList.add("zworldon"); }, 1500);
+      later(function () { z.classList.remove("zworldon"); z.classList.remove("zin"); }, 5600);
+      later(function () { busy = false; }, 7000);
+    }
+    z.addEventListener("click", function (e) { if (e.target === go) return; play(); });
+    go.addEventListener("click", function () {
+      var t = document.getElementById("t-art"); t.click();
+      t.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect(); later(play, 700);
+    }, { threshold: 0.7 });
+    io.observe(z);
+  })();
 
   // community finger hint: a finger drags the photos over and back, once, when in view
   (function () {
