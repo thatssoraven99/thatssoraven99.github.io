@@ -185,6 +185,18 @@
   .art.swipe .dots button[aria-current="true"] { background: #fff; }
   .art.swipe .nav { top: 50%; z-index: 2; }
 
+  /* Community swipe + finger hint */
+  .comm-swipe { position: relative; max-width: 900px; }
+  .comm-swipe .track { padding: 0; gap: 16px; scroll-padding: 0; align-items: flex-start; }
+  .comm-swipe .track::after { display: none; }
+  .comm-swipe .slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+  .comm-swipe .slide img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center top; }
+  .comm-swipe .nav { top: calc(min(100vw - 32px, 900px) / 3); }
+  .comm-swipe .slide + .slide { margin-top: 0; }
+  .swipe-hint { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 3 / 2; pointer-events: none; z-index: 3; opacity: 0; }
+  .swipe-hint .finger { position: absolute; top: 52%; left: 72%; font-size: 64px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); transform: rotate(-12deg); }
+  @media (prefers-reduced-motion: reduce) { .swipe-hint { display: none; } }
+
   /* SIP Stakes: real screenshots in drawn phone frames */
   .art.mock {
     display: block; width: 100%; border: 0; padding: 0; cursor: pointer;
@@ -589,14 +601,22 @@
   <div class="wrap">
     <p class="kicker caps">04 · Community</p>
     <h2 class="h2" id="community"><span class="scr">Showing</span>Up</h2>
-    <figure class="community-shot reveal">
+    <div class="comm-swipe reveal" data-gallery>
+      <div class="track" tabindex="0" aria-label="Community photos, swipe for more">
+    <figure class="community-shot slide">
       <img src="img/community-guts-walk.webp" alt="Raven with the Temple Lewis Katz School of Medicine team at a colon cancer awareness walk" width="1206" height="902" loading="lazy" decoding="async">
       <figcaption><span class="caps">Colon cancer awareness</span>Walking with the Temple Lewis Katz School of Medicine team, 2026</figcaption>
     </figure>
-    <figure class="community-shot reveal">
+    <figure class="community-shot slide">
       <a href="https://ravenwashington.com/solar-talent-bridge/" target="_blank" rel="noopener"><img src="img/community-solar-bridge.webp" alt="Home screen of the Philly Solar Talent Bridge website: Your next solar tech is already trained" width="1206" height="775" loading="lazy" decoding="async"></a>
       <figcaption><span class="caps">Philly GovJam 2026 · Civic design</span>Philly Solar Talent Bridge: helping small solar employers find and trust job-ready graduates from Philly training programs. Our team researched the problem together. I proposed the quarterly challenge idea, and I designed and built the site myself.<br><a class="text-link" style="margin-top:10px" href="https://ravenwashington.com/solar-talent-bridge/" target="_blank" rel="noopener">See the project <span aria-hidden="true">→</span></a></figcaption>
     </figure>
+      </div>
+      <span class="swipe-hint" aria-hidden="true"><span class="finger">👆🏾</span></span>
+      <button class="nav prev" type="button" aria-label="Previous photo">←</button>
+      <button class="nav next" type="button" aria-label="Next photo">→</button>
+      <div class="dots" role="group" aria-label="Choose photo"></div>
+    </div>
   </div>
 </section>
 
@@ -687,6 +707,37 @@
     track.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
     update();
   });
+
+  // community finger hint: a finger drags the photos over and back, once, when in view
+  (function () {
+    var g = document.querySelector(".comm-swipe"); if (!g) return;
+    var hint = g.querySelector(".swipe-hint"), f = hint.querySelector(".finger"), track = g.querySelector(".track"), stop = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    function end() { stop = true; hint.style.opacity = 0; track.style.scrollSnapType = ""; }
+    ["pointerdown", "wheel", "keydown", "touchstart"].forEach(function (ev) { g.addEventListener(ev, end, { passive: true }); });
+    function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    // [start ms, end ms, finger from %, finger to %, scroll from, scroll to, opacity from, opacity to]
+    var steps = [[0, 350, 72, 72, 0, 0, 0, 1], [350, 1250, 72, 22, 0, 1, 1, 1], [1250, 2350, 22, 22, 1, 1, 1, 1], [2350, 3250, 22, 72, 1, 0, 1, 1], [3250, 3600, 72, 72, 0, 0, 1, 0]];
+    function run() {
+      var w = track.scrollWidth - track.clientWidth, t0 = performance.now();
+      track.style.scrollSnapType = "none";
+      (function frame(now) {
+        if (stop) return;
+        var t = now - t0, st = steps.filter(function (x) { return t < x[1]; })[0];
+        if (!st) { end(); return; }
+        var k = ease(Math.max(0, (t - st[0]) / (st[1] - st[0])));
+        f.style.left = (st[2] + (st[3] - st[2]) * k) + "%";
+        track.scrollLeft = (st[4] + (st[5] - st[4]) * k) * w;
+        hint.style.opacity = st[6] + (st[7] - st[6]) * k;
+        requestAnimationFrame(frame);
+      })(t0);
+    }
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      setTimeout(function () { if (!stop) run(); }, 600);
+    }, { threshold: 0.6 });
+    io.observe(g);
+  })();
 
   // app preview dialog
   document.querySelectorAll("[data-open]").forEach(function (b) {
