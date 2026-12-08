@@ -153,8 +153,8 @@
   .features { display: grid; gap: 44px; }
   .feature { display: grid; gap: 18px; }
   .feature .art { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--espresso); outline: 1px solid var(--line); outline-offset: 6px; }
-  .feature .art img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
-  .feature:hover .art img { transform: scale(1.025); }
+  .feature .art img:not(.finger) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+  .feature:hover .art img:not(.finger) { transform: scale(1.025); }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--ink-soft); }
   .meta .live { color: #2f6b45; }
   .meta .dev { color: var(--gold); }
@@ -201,6 +201,23 @@
   .shot .zoomer.zhandon .zhand { opacity: 1; transform: none; }
   .shot .zoomer .zgo { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; border: 1px solid var(--gold); background: rgba(20,12,7,.72); color: #f6f0e6; padding: 10px 16px; font: 600 11px/1 var(--sans); letter-spacing: .24em; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s ease; white-space: nowrap; }
   .shot .zoomer.zworldon .zgo { opacity: 1; pointer-events: auto; }
+
+  /* Check Ball: finger swipes to the Cursor photo, it pushes in, tap to play */
+  .art.swipe .cb-go { display: block; height: 100%; }
+  .art.swipe .slide img { transition: transform 2.6s cubic-bezier(.3,0,.2,1); }
+  .art.swipe.cbzoom .cb-last img { transform: scale(1.14); }
+  .art.swipe .swipe-hint { aspect-ratio: auto; bottom: 0; }
+  .art.swipe .swipe-hint .finger { top: 34%; width: clamp(110px, 16vw, 180px); }
+  .cb-play { position: absolute; left: 50%; top: 14px; transform: translate(-50%, -6px); z-index: 2; border: 1px solid var(--gold); background: rgba(20,12,7,.72); color: #f6f0e6; padding: 10px 16px; font: 600 11px/1 var(--sans); letter-spacing: .24em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .5s ease, transform .5s ease; }
+  .art.swipe.cbon .cb-play { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+  /* Everything I Make: swipe between the tabs */
+  .panes-wrap { position: relative; }
+  .panes { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: height .35s ease; }
+  .panes::-webkit-scrollbar { display: none; }
+  .panes > [role="tabpanel"] { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .pane-hint { aspect-ratio: auto; bottom: 0; }
+  .pane-hint .finger { top: 70px; }
 
   /* Community swipe + finger hint */
   .comm-swipe { position: relative; max-width: 900px; }
@@ -340,7 +357,7 @@
   .h2.anim.in { clip-path: inset(-20% -5% -20% -5%); translate: 0 0; }
   .h2.anim.in .scr { opacity: 1; translate: 0 0; }
   .reveal { transition-delay: var(--d, 0s); }
-  .feature .art img { translate: 0 calc(var(--py, 0) * 1px); scale: 1.08; }
+  .feature .art img:not(.finger) { translate: 0 calc(var(--py, 0) * 1px); scale: 1.08; }
   @media (prefers-reduced-motion: reduce) {
     .progress { display: none; }
     .hero .word.back, .hero .word.front, .hero .portrait, .hero .spine, .feature .art img { translate: none; }
@@ -480,7 +497,7 @@
       <div class="cert reveal"><span class="seal" aria-hidden="true">PA</span><p class="caps">Instructional I · PreK–4</p><h3>Pennsylvania Teaching Certificate</h3><p>General education, 2026</p></div>
       <div class="cert reveal"><span class="seal" aria-hidden="true">PA</span><p class="caps">Special Education · PreK–12</p><h3>Pennsylvania Teaching Certificate</h3><p>Experience-Based, 2026</p></div>
     </div>
-    <div class="tools" aria-label="Tools I build with"><span>Firebase</span><span>Supabase</span><span>JavaScript</span><span>PWAs</span><span>Apps Script</span><span>3D printing</span></div>
+    <div class="tools" aria-label="Tools I build with"><span>Firebase</span><span>Supabase</span><span>JavaScript</span><span>Vercel</span><span>Apps Script</span><span>3D printing</span></div>
   </div>
 </section>
 
@@ -492,9 +509,11 @@
       <article class="feature reveal">
         <div class="art swipe" data-gallery>
           <div class="track" tabindex="0" aria-label="Check Ball photos, swipe for more">
-            <figure class="slide"><img src="img/checkball-classroom.webp" alt="Raven Washington presenting Check Ball on the board in her classroom" width="1200" height="675" loading="lazy" decoding="async"><figcaption><span>STEM Club</span>Demoing Check Ball for my students</figcaption></figure>
-            <figure class="slide"><img src="img/checkball-cursor.webp" alt="Raven demoing Check Ball while guests play it on their phones at Cursor Philly" width="1200" height="675" loading="lazy" decoding="async"><figcaption><span>Cursor Philly</span>Presenting Check Ball to the community</figcaption></figure>
+            <figure class="slide"><a class="cb-go" href="https://checkball.web.app/demo" target="_blank" rel="noopener" aria-label="Play the Check Ball demo"><img src="img/checkball-classroom.webp" alt="Raven Washington presenting Check Ball on the board in her classroom" width="1200" height="675" loading="lazy" decoding="async"></a><figcaption><span>STEM Club</span>Demoing Check Ball for my students</figcaption></figure>
+            <figure class="slide cb-last"><a class="cb-go" href="https://checkball.web.app/demo" target="_blank" rel="noopener" aria-label="Play the Check Ball demo"><img src="img/checkball-cursor.webp" alt="Raven demoing Check Ball while guests play it on their phones at Cursor Philly" width="1200" height="675" loading="lazy" decoding="async"></a><figcaption><span>Cursor Philly</span>Presenting Check Ball to the community</figcaption></figure>
           </div>
+          <span class="swipe-hint" aria-hidden="true"><img class="finger" src="img/finger.webp" alt="" width="460" height="603" decoding="async"></span>
+          <a class="cb-play caps" href="https://checkball.web.app/demo" target="_blank" rel="noopener">Tap to play Check Ball <span aria-hidden="true">→</span></a>
           <button class="nav prev" type="button" aria-label="Previous photo">←</button>
           <button class="nav next" type="button" aria-label="Next photo">→</button>
           <div class="dots" role="group" aria-label="Choose photo"></div>
@@ -538,6 +557,9 @@
       <button role="tab" id="t-art" aria-controls="p-art" aria-selected="false">Art</button>
     </div>
 
+    <div class="panes-wrap">
+    <span class="swipe-hint pane-hint" aria-hidden="true"><img class="finger" src="img/finger.webp" alt="" width="460" height="603" decoding="async"></span>
+    <div class="panes" id="panes">
     <div role="tabpanel" id="p-software" aria-labelledby="t-software">
       <div class="list">
         <div class="row">
@@ -555,7 +577,7 @@
       </div>
     </div>
 
-    <div role="tabpanel" id="p-games" aria-labelledby="t-games" hidden>
+    <div role="tabpanel" id="p-games" aria-labelledby="t-games">
       <p class="panel-intro">Digital games, card games and hands-on classroom activities that make learning interactive, especially social-emotional learning.</p>
       <div class="list">
         <a class="row" href="https://checkball.web.app/demo" target="_blank" rel="noopener">
@@ -583,7 +605,7 @@
       </div>
     </div>
 
-    <div role="tabpanel" id="p-maker" aria-labelledby="t-maker" hidden>
+    <div role="tabpanel" id="p-maker" aria-labelledby="t-maker">
       <p class="panel-intro">3D-printed products, educational manipulatives and other physical creations.</p>
       <div class="garments">
         <figure class="tall"><img src="img/maker-toolkit.webp" alt="3D-printed caddy holding a ring-bound math toolkit, markers and pencils" width="600" height="750" loading="lazy" decoding="async"><figcaption><span class="caps">Classroom tool</span>Math toolkit &amp; caddy</figcaption></figure>
@@ -598,7 +620,7 @@
       </div>
     </div>
 
-    <div role="tabpanel" id="p-apparel" aria-labelledby="t-apparel" hidden>
+    <div role="tabpanel" id="p-apparel" aria-labelledby="t-apparel">
       <p class="panel-intro">Clothing I design and make, from handmade pieces to streetwear.</p>
       <div class="garments">
         <figure class="tall wide"><img src="img/apparel-skirt.webp" alt="Raven wearing a red knit skirt she made" width="600" height="750" loading="lazy" decoding="async"><figcaption><span class="caps">Handmade</span>The red skirt</figcaption></figure>
@@ -608,7 +630,7 @@
       <a class="text-link" href="https://www.instagram.com/off_dah_hook" target="_blank" rel="noopener">See the collection @off_dah_hook <span aria-hidden="true">→</span></a>
     </div>
 
-    <div role="tabpanel" id="p-art" aria-labelledby="t-art" hidden>
+    <div role="tabpanel" id="p-art" aria-labelledby="t-art">
       <div class="world" id="world-frame" style="background-image:url(img/water-works-wide.webp)" role="img" aria-label="Interactive 3D point cloud of a North Philly summer block: an open red hydrant, three smiling Black kids in the spray and a sneaker hanging from the wire"></div>
       <p class="world-tip caps">Drag to look around</p>
       <div class="list">
@@ -618,6 +640,8 @@
         </div>
       </div>
       <figure class="community-shot art-shot"><img src="img/raven-presenting-wide.webp" alt="Raven on the mic presenting Philly Water Works, with the open hydrant and kids in the spray on the big screen behind her" width="1200" height="900" loading="lazy" decoding="async"><figcaption><span class="caps">Living Lab · 2026</span>Presenting Philly Water Works at the Inter(mediate) Spaces Living Lab. On view at Cherry Street Pier, Dec 11–18.</figcaption></figure>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -689,16 +713,32 @@
     f.appendChild(i);
   }
   document.getElementById("t-art").addEventListener("click", loadWorld);
-  var tabs = document.querySelectorAll('[role="tab"]');
-  tabs.forEach(function (t) {
-    t.addEventListener("click", function () {
-      tabs.forEach(function (o) {
-        var on = o === t;
-        o.setAttribute("aria-selected", on);
-        document.getElementById(o.getAttribute("aria-controls")).hidden = !on;
-      });
-    });
+  var tabs = Array.from(document.querySelectorAll('[role="tab"]')), panes = document.getElementById("panes");
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+  var curTab = 0;
+  function fitPanes() { panes.style.height = panels[curTab].offsetHeight + "px"; }
+  function setTab(i) {
+    curTab = i;
+    tabs.forEach(function (o, k) { o.setAttribute("aria-selected", k === i); });
+    panels.forEach(function (p, k) { p.setAttribute("aria-hidden", k !== i); p.inert = k !== i; });
+    if (panels[i].id === "p-art") loadWorld();
+    tabs[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+    fitPanes();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { panes.scrollTo({ left: panels[i].offsetLeft - panes.offsetLeft, behavior: "smooth" }); setTab(i); });
   });
+  panes.addEventListener("scroll", function () {
+    requestAnimationFrame(function () {
+      var i = Math.round(panes.scrollLeft / panes.clientWidth);
+      if (i !== curTab && !panes._hint) setTab(i); else if (panes._hint) { tabs.forEach(function (o, k) { o.setAttribute("aria-selected", k === i); }); }
+    });
+  }, { passive: true });
+  window.addEventListener("resize", fitPanes);
+  window.addEventListener("load", fitPanes);
+  if ("ResizeObserver" in window) new ResizeObserver(fitPanes).observe(panels[0].parentElement.firstElementChild);
+  panels.forEach(function (p) { if ("ResizeObserver" in window) new ResizeObserver(function () { if (p === panels[curTab]) fitPanes(); }).observe(p); });
+  setTab(0);
 
   // screenshot gallery
   document.querySelectorAll("[data-gallery]").forEach(function (g) {
@@ -765,19 +805,21 @@
     io.observe(z);
   })();
 
-  // community finger hint: a finger drags the photos over and back, once, when in view
-  (function () {
-    var g = document.querySelector(".comm-swipe"); if (!g) return;
-    var hint = g.querySelector(".swipe-hint"), f = hint.querySelector(".finger"), track = g.querySelector(".track"), stop = false;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    function end() { stop = true; hint.style.opacity = 0; track.style.scrollSnapType = ""; }
+  // finger hints: a finger drags a swipe area over (and back), once, when it comes into view
+  function fingerHint(g, track, hint, opt) {
+    if (!g || !track || !hint) return;
+    var f = hint.querySelector(".finger"), stop = false, done = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { if (opt.after) opt.after(); return; }
+    function end() { if (done) return; done = stop = true; hint.style.opacity = 0; track.style.scrollSnapType = ""; track._hint = false; if (opt.after) opt.after(); }
     ["pointerdown", "wheel", "keydown", "touchstart"].forEach(function (ev) { g.addEventListener(ev, end, { passive: true }); });
     function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
     // [start ms, end ms, finger from %, finger to %, scroll from, scroll to, opacity from, opacity to]
-    var steps = [[0, 350, 72, 72, 0, 0, 0, 1], [350, 1250, 72, 22, 0, 1, 1, 1], [1250, 2350, 22, 22, 1, 1, 1, 1], [2350, 3250, 22, 72, 1, 0, 1, 1], [3250, 3600, 72, 72, 0, 0, 1, 0]];
+    var steps = opt.back
+      ? [[0, 350, 72, 72, 0, 0, 0, 1], [350, 1250, 72, 22, 0, 1, 1, 1], [1250, 2350, 22, 22, 1, 1, 1, 1], [2350, 3250, 22, 72, 1, 0, 1, 1], [3250, 3600, 72, 72, 0, 0, 1, 0]]
+      : [[0, 350, 72, 72, 0, 0, 0, 1], [350, 1250, 72, 22, 0, 1, 1, 1], [1250, 1600, 22, 22, 1, 1, 1, 0]];
     function run() {
-      var w = track.scrollWidth - track.clientWidth, t0 = performance.now();
-      track.style.scrollSnapType = "none";
+      var w = opt.dist ? opt.dist() : track.scrollWidth - track.clientWidth, t0 = performance.now();
+      track.style.scrollSnapType = "none"; track._hint = true;
       (function frame(now) {
         if (stop) return;
         var t = now - t0, st = steps.filter(function (x) { return t < x[1]; })[0];
@@ -792,8 +834,18 @@
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; io.disconnect();
       setTimeout(function () { if (!stop) run(); }, 600);
-    }, { threshold: 0.6 });
+    }, { threshold: opt.threshold || 0.6 });
     io.observe(g);
+  }
+  (function () {
+    var g = document.querySelector(".comm-swipe");
+    if (g) fingerHint(g, g.querySelector(".track"), g.querySelector(".swipe-hint"), { back: true });
+    var cb = document.querySelector(".art.swipe");
+    if (cb) fingerHint(cb, cb.querySelector(".track"), cb.querySelector(".swipe-hint"), {
+      after: function () { cb.classList.add("cbon"); setTimeout(function () { cb.classList.add("cbzoom"); }, 150); }
+    });
+    var pw = document.querySelector(".panes-wrap");
+    if (pw) fingerHint(pw, panes, pw.querySelector(".pane-hint"), { back: true, threshold: 0.25, dist: function () { return panes.clientWidth; } });
   })();
 
   // app preview dialog
@@ -834,7 +886,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll(".list .row").forEach(function (el) { rio.observe(el); });
     var hero = document.querySelector(".hero"), root = document.documentElement;
-    var arts = Array.prototype.slice.call(document.querySelectorAll(".feature .art img"));
+    var arts = Array.prototype.slice.call(document.querySelectorAll(".feature .art img:not(.finger)"));
     var ticking = false;
     function frame() {
       ticking = false;
