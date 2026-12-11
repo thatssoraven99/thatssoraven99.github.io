@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Your real closet stays on your computer, never on the public website.
+data/closet.json
+data/closet.json.tmp

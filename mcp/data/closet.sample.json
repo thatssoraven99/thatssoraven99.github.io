@@ -1,0 +1,429 @@
+[
+  {
+    "id": "cream-cable-knit-sweater",
+    "name": "Cream cable-knit sweater",
+    "category": "top",
+    "color": "cream",
+    "material": "knit",
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "casual",
+      "work"
+    ],
+    "location": "Walk-in, Rack 1",
+    "tags": [
+      "cozy",
+      "chunky"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-fitted-tee",
+    "name": "Black fitted tee",
+    "category": "top",
+    "color": "black",
+    "material": "cotton",
+    "seasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "casual",
+      "lounge"
+    ],
+    "location": "Walk-in, Rack 1",
+    "tags": [
+      "basic"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "ivory-satin-cowl-blouse",
+    "name": "Ivory satin cowl-neck blouse",
+    "category": "top",
+    "color": "ivory",
+    "material": "satin",
+    "seasons": [
+      "spring",
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "work",
+      "dressy",
+      "going-out"
+    ],
+    "location": "Walk-in, Rack 1",
+    "tags": [
+      "silky",
+      "cowl"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "red-plaid-button-down",
+    "name": "Red plaid button-down",
+    "category": "top",
+    "color": "red",
+    "material": "cotton",
+    "pattern": "plaid",
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "casual",
+      "work"
+    ],
+    "location": "Walk-in, Rack 1",
+    "tags": [
+      "flannel"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-satin-slip-skirt",
+    "name": "Black satin slip skirt",
+    "category": "bottom",
+    "color": "black",
+    "material": "satin",
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "styles": [
+      "dressy",
+      "going-out",
+      "work"
+    ],
+    "location": "Walk-in, Rack 2",
+    "tags": [
+      "midi",
+      "silky"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-pleated-mini-skirt",
+    "name": "Black pleated mini skirt",
+    "category": "bottom",
+    "color": "black",
+    "material": "polyester",
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "styles": [
+      "going-out",
+      "casual"
+    ],
+    "location": "Walk-in, Rack 2",
+    "tags": [
+      "pleated",
+      "mini"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "charcoal-wide-leg-trousers",
+    "name": "Charcoal wide-leg trousers",
+    "category": "bottom",
+    "color": "charcoal",
+    "material": "wool blend",
+    "seasons": [
+      "spring",
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "work",
+      "dressy"
+    ],
+    "location": "Walk-in, Rack 2",
+    "tags": [
+      "tailored"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "light-wash-straight-jeans",
+    "name": "Light-wash straight jeans",
+    "category": "bottom",
+    "color": "denim blue",
+    "material": "denim",
+    "seasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "casual"
+    ],
+    "location": "Walk-in, Bin 3",
+    "tags": [
+      "jeans"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-bike-shorts",
+    "name": "Black bike shorts",
+    "category": "bottom",
+    "color": "black",
+    "seasons": [
+      "spring",
+      "summer"
+    ],
+    "styles": [
+      "active",
+      "lounge"
+    ],
+    "location": "Nightstand R",
+    "tags": [
+      "workout"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "burgundy-velvet-midi-dress",
+    "name": "Burgundy velvet midi dress",
+    "category": "dress",
+    "color": "burgundy",
+    "material": "velvet",
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "dressy",
+      "going-out"
+    ],
+    "location": "Walk-in, Rack 2",
+    "tags": [
+      "holiday",
+      "long-sleeve"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-thigh-high-boots",
+    "name": "Black thigh-high boots",
+    "category": "shoes",
+    "color": "black",
+    "material": "suede",
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "going-out",
+      "dressy"
+    ],
+    "location": "Shoe closet, Cubby 2",
+    "tags": [
+      "thigh-high",
+      "heeled",
+      "stretch"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-ankle-boots",
+    "name": "Black ankle boots",
+    "category": "shoes",
+    "color": "black",
+    "material": "leather",
+    "seasons": [
+      "spring",
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "casual",
+      "work",
+      "going-out"
+    ],
+    "location": "Shoe closet, Cubby 1",
+    "tags": [
+      "heeled"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "white-sneakers",
+    "name": "White sneakers",
+    "category": "shoes",
+    "color": "white",
+    "seasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "casual",
+      "active"
+    ],
+    "location": "Shoe closet, Cubby 4",
+    "tags": [
+      "comfy"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "nude-pointed-pumps",
+    "name": "Nude pointed-toe pumps",
+    "category": "shoes",
+    "color": "nude",
+    "material": "patent leather",
+    "seasons": [
+      "spring",
+      "summer",
+      "fall"
+    ],
+    "styles": [
+      "work",
+      "dressy"
+    ],
+    "location": "Shoe closet, Cubby 3",
+    "tags": [
+      "heels"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-leather-moto-jacket",
+    "name": "Black leather moto jacket",
+    "category": "outerwear",
+    "color": "black",
+    "material": "leather",
+    "seasons": [
+      "spring",
+      "fall"
+    ],
+    "styles": [
+      "casual",
+      "going-out"
+    ],
+    "location": "Coat closet",
+    "tags": [
+      "moto",
+      "edgy"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "cream-sherpa-jacket",
+    "name": "Cream sherpa jacket",
+    "category": "outerwear",
+    "color": "cream",
+    "material": "sherpa",
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "casual"
+    ],
+    "location": "Coat closet",
+    "tags": [
+      "teddy",
+      "fuzzy"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "camel-wool-long-coat",
+    "name": "Camel wool long coat",
+    "category": "outerwear",
+    "color": "camel",
+    "material": "wool",
+    "seasons": [
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "work",
+      "dressy",
+      "going-out"
+    ],
+    "location": "Coat closet",
+    "tags": [
+      "classic",
+      "long"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-puffer-coat",
+    "name": "Black puffer coat",
+    "category": "outerwear",
+    "color": "black",
+    "seasons": [
+      "winter"
+    ],
+    "styles": [
+      "casual"
+    ],
+    "location": "Coat closet",
+    "tags": [
+      "warm",
+      "puffer"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "gold-hoop-earrings",
+    "name": "Gold hoop earrings",
+    "category": "accessory",
+    "color": "gold",
+    "seasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "casual",
+      "work",
+      "going-out",
+      "dressy"
+    ],
+    "location": "Bedroom, black unit L",
+    "tags": [
+      "jewelry"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "black-shoulder-bag",
+    "name": "Black leather shoulder bag",
+    "category": "accessory",
+    "color": "black",
+    "material": "leather",
+    "seasons": [
+      "spring",
+      "summer",
+      "fall",
+      "winter"
+    ],
+    "styles": [
+      "work",
+      "going-out",
+      "dressy"
+    ],
+    "location": "Shoe closet, top shelf",
+    "tags": [
+      "bag",
+      "purse"
+    ],
+    "addedAt": "2026-12-11T00:00:00.000Z"
+  }
+]
